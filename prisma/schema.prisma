@@ -44,6 +44,8 @@ model BusinessEntity {
   workCategories WorkCategory[]
   salaryRules   SalaryRule[]
   payments      Payment[]
+  attendances   Attendance[]
+  payrolls      Payroll[]
   auditLogs     AuditLog[]
   
   @@index([isActive, deletedAt])
@@ -129,7 +131,7 @@ model Employee {
   attendances   Attendance[]
   payrolls      Payroll[]
   payments      Payment[]
-  salaryRule    SalaryRule? // Current salary rule
+  salaryRule    SalaryRule? @relation(fields: [salaryRuleId], references: [id]) // Current salary rule
   salaryRuleId  String?
   
   @@index([employeeId, deletedAt])
