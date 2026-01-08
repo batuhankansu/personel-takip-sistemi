@@ -1,0 +1,21 @@
+{
+  "buildCommand": "prisma generate && prisma migrate deploy && next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "crons": [
+    {
+      "path": "/api/cron/daily-attendance-reminder",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/monthly-payroll-generation",
+      "schedule": "0 9 1 * *"
+    },
+    {
+      "path": "/api/cron/weekly-reports",
+      "schedule": "0 9 * * 1"
+    }
+  ]
+}

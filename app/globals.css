@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+/* Mobile-first safe area insets for bottom navigation */
+@supports (padding: max(0px)) {
+  .safe-area-inset-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Mobile-first responsive utilities */
+@layer utilities {
+  .container-mobile {
+    @apply w-full px-4 mx-auto;
+  }
+  
+  @screen sm {
+    .container-mobile {
+      @apply max-w-screen-sm;
+    }
+  }
+  
+  @screen md {
+    .container-mobile {
+      @apply max-w-screen-md;
+    }
+  }
+  
+  @screen lg {
+    .container-mobile {
+      @apply max-w-screen-lg;
+    }
+  }
+}
